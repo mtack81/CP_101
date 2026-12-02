@@ -36,17 +36,17 @@ int main()
 				digits++;
 			}
 			
-			if (ispunct(password[index]))
+			else if (ispunct(password[index]))
 			{
 				punct++;
 			}
 			
-			if (isspace(password[index]))
+			else if (isspace(password[index]))
 			{
 				spaces++;
 			}
 			
-			if (isalpha(password[index]))
+			else if (isalpha(password[index]))
 			{
 				letters++;
 			}
