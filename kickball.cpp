@@ -163,14 +163,14 @@ int main()
                     count++;
                 }
                 
-                if (code == 'S')
+                else if (code == 'S')
                 {
                     strikes++;
                     count++;
                 }
                 
                 
-                if (code == 'F')
+                else if (code == 'F')
                 {
                     if (strikes < 2)
                     {
@@ -179,7 +179,7 @@ int main()
                     count++;
                 }
                 
-                if (code == 'K')
+                else if (code == 'K')
                 {
                     balls = 0;
                     strikes = 0;
@@ -193,13 +193,13 @@ int main()
                     } 
                 }
                 
-                if (code == 'O')
+                else if (code == 'O')
                 {
                     outs++;
                 }
                 
                 
-                if (code == 'R')
+                else if (code == 'R')
                 {
                     runs++;
                 }
@@ -300,7 +300,7 @@ int main()
                 {
                     inning = 7;
                 }
-                if (kickingteam == 'V' && visitortotal > hometotal)
+                else if (kickingteam == 'V' && visitortotal > hometotal)
                 {
                     inning = 7;
                 }
@@ -320,10 +320,7 @@ int main()
             {
                 cout << "Tie Game" << endl;
             }
-        }
         
-        if (code != 'G')
-        {
             cout << " Another game (Y/N)? ";
             cin >> again;
             again = toupper(again);
