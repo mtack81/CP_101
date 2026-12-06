@@ -164,6 +164,8 @@ What her exam sheet says → where you've already done it.
 | Only part of the sentence gets read | `cin >>` stops at the first space | `lab4.1b.cpp` line 21 / `lab13_2.cpp` line 12 (`getline`) |
 | "1 bags" | No plural decision | Spot 16 |
 | Sort chops off decimals | `temp` is `int` | `temp` must match the array's type |
+| Weird error on `int(time)` like "cast from time_t... loses precision" | `time` is ALSO a built-in C++ clock function. Where my variable `time` doesn't exist, it grabs that instead | Name the variable `hours` or `totalTime`, not `time` |
+| Name, prompt, or header off by a space | Ruth's header always has TWO spaces after the name: `Name  CP101` | Copy her spacing exactly |
 
 ---
 
@@ -175,6 +177,8 @@ What her exam sheet says → where you've already done it.
 | ceiling / ceil / round up | Spot 15. **First make sure the division keeps the decimal** (SYMPTOMS row 1) |
 | rounding / round off | `setprecision` rounds for printing: Spot 11 |
 | truncate / chop the decimal / whole part | `int(x)`: Spot 16b |
+| hours and minutes / time split | Spot 16b |
+| singular / plural / "s" | Spot 16 |
 | remainder / leftover / mod | `%`: `lab14.cpp` line 23 |
 | absolute value / make it positive | Spot 17 |
 | decimal / float / casting | Spot 9 |
@@ -260,13 +264,12 @@ What her exam sheet says → where you've already done it.
 - `testquiz.cpp` line 71 is where I got stuck last time
 - → Write it in a drill this weekend and save it, then this spot points to MY file
 
-### 16. Plural: "1 bag" vs "2 bags" ⚠ NOT IN MY CODE YET
-- Closest: the if/else in `kickball.cpp` lines 129–147 (picks st/nd/rd/th by the number)
-- → Write it in a drill this weekend
+### 16. Plural: "1 movie" vs "2 movies"
+- `practicefinal05.cpp` lines 83–90 (if `== 1` → "movie", else → "movies")
 
-### 16b. Decimal hours → hours and minutes ⚠ NOT IN MY CODE YET
-- Ruth's pen on my midterm 1 paper: hours = `int(Te)`, minutes = `(Te - int(Te))*60`
-- → Write it in a drill this weekend
+### 16b. Decimal hours → hours and minutes (6.75 hrs = 6 hrs and 45.00 minutes)
+- `practicefinal05.cpp` line 91: `int(time)` for hours, `(time - int(time)) * 60` for minutes
+- ⚠ Don't name the variable `time` (see SYMPTOMS). Use `hours` or `totalTime`.
 
 ### 17. Negative? Use the positive ⚠ NOT IN MY CODE YET
 - Same shape as "too big? use 12": `lab6c.cpp` lines 31–34, but the check is `< 0` and the fix makes it positive
@@ -274,12 +277,14 @@ What her exam sheet says → where you've already done it.
 - → Write it in a drill this weekend
 
 ### 18. Function: passed by value, RETURNS the result
+- **Newest, mine, exam-style:** `practicefinal05.cpp` prototype line 7, call line 64, function lines 71–74
 - Prototype: `lab8_1a.cpp` line 12
 - Call (save what comes back): `lab8_1a.cpp` line 28
 - Function: `lab8_1a.cpp` lines 74–77
 - Another: `lab8-1b.cpp` lines 7, 22, 31–34
 
 ### 19. Function: display only, returns NOTHING (void)
+- **Newest, mine, exam-style:** `practicefinal05.cpp` prototype line 9, call line 66, function lines 81–93
 - Prototype: `lab8_1a.cpp` line 13
 - Call (no `=`): `lab8_1a.cpp` line 31
 - Function: `lab8_1a.cpp` lines 79–86
