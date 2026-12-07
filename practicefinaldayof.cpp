@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cmath>
 using namespace std;
 
 int calcCrates(int pumpkins , float capacity);
@@ -47,7 +48,7 @@ int main()
 
 int calcCrates(int pumpkins , float capacity)
 {
-	return pumpkins / capacity;
+	return ceil(pumpkins / capacity);
 }
 
 void showCrates(int crates)
