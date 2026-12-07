@@ -109,6 +109,7 @@
 | "Function changes the original using pointers" | `lab12b.cpp`, Spot 22 |
 | "Difference between two addresses" / "bump the pointer up by 1" | `lab12a.cpp` (`pxb - pxa`, `++pxa`) |
 | "Enumerated type" / `enum` / "show the number for each" | `lab13_1.cpp`, Spot 23 |
+| "Pick a size/type (0=___ 1=___)" with an enum | `practicefinaldayof.cpp`, Spot 23 |
 | "Read a sentence and print it backwards" / string one character at a time | `lab13_2.cpp`, Spot 24 |
 | "Length of the string" / "find" / "substring" | Spot 24b (her LN13 slides) |
 | "C-string" / `char` array / password check / count digits, letters, punctuation, spaces | `lab13_3.cpp`, Spot 25 |
@@ -257,12 +258,12 @@ What her exam sheet says → where you've already done it.
 - `lab10b.cpp` lines 16–48
 - With names that have spaces: `kickball.cpp` lines 37 and 325–334
 
-### 15. Round UP ("no partial bags/crates") ⚠ NOT IN MY CODE YET
-- Her LN04 slide (Moodle): `ceil()` "Round Up", needs `#include <cmath>`
-- Ruth wrote "ceil fn" on midterm 2. Allowed.
-- **Make sure the division keeps the decimal first** (Spot 9)
-- `testquiz.cpp` line 71 is where I got stuck last time
-- → Write it in a drill this weekend and save it, then this spot points to MY file
+### 15. Round UP ("no partial crates", 1.2 crates = 2)
+- `practicefinaldayof.cpp` line 51: `return ceil(pumpkins / capacity);`
+- Needs `#include <cmath>` (line 2)
+- **The division must keep the decimal:** capacity is a float (line 11), so 60 / 50.0 = 1.2, then ceil gives 2
+- If both are ints, 60 / 50 = 1 and ceil(1) is still 1 (that's the crate bug, see SYMPTOMS)
+- Also in her LN04 slide (Moodle). Ruth wrote "ceil fn" on midterm 2.
 
 ### 16. Plural: "1 movie" vs "2 movies"
 - `practicefinal05.cpp` lines 83–90 (if `== 1` → "movie", else → "movies")
@@ -271,10 +272,10 @@ What her exam sheet says → where you've already done it.
 - `practicefinal05.cpp` line 91: `int(time)` for hours, `(time - int(time)) * 60` for minutes
 - ⚠ Don't name the variable `time` (see SYMPTOMS). Use `hours` or `totalTime`.
 
-### 17. Negative? Use the positive ⚠ NOT IN MY CODE YET
-- Same shape as "too big? use 12": `lab6c.cpp` lines 31–34, but the check is `< 0` and the fix makes it positive
-- Her LN04 slide (Moodle): `fabs()`
-- → Write it in a drill this weekend
+### 17. Negative? Use the positive
+- `practicefinaldayof.cpp` lines 21–25: `if (pumpkins < 0)` then `pumpkins = pumpkins * -1;`
+- Needs the `pumpkins =` in front, or the flip gets thrown away
+- Her message goes right after the flip, so it prints the positive number
 
 ### 18. Function: passed by value, RETURNS the result
 - **Newest, mine, exam-style:** `practicefinal05.cpp` prototype line 7, call line 64, function lines 71–74
@@ -303,6 +304,8 @@ What her exam sheet says → where you've already done it.
 - Function (`*` to change them): `lab12b.cpp` lines 23–28
 
 ### 23. enum
+- **Enum menu (pick 0 or 1), mine:** `practicefinaldayof.cpp` line 12 (make it), lines 29–30 (`cin` into a plain int), lines 32–40 (`if (choice == SMALL)` ... `else`)
+- You can NOT `cin` straight into an enum. `cin` into an int, then compare it to the enum name.
 - `lab13_1.cpp` lines 7–8 (make it), 10–17 (print the numbers), 20–22 (compare)
 
 ### 24. String backwards / length
